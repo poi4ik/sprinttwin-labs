@@ -1,0 +1,6 @@
+compileall exit=0
+compose config exit=0
+db
+grafana
+prometheus
+app

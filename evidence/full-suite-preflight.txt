@@ -1,0 +1,27 @@
+
+=================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_http.py _____________________
+ImportError while importing test module '.\tests\test_http.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+~\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_http.py:2: in <module>
+    from fastapi.testclient import TestClient
+E   ModuleNotFoundError: No module named 'fastapi'
+___________________ ERROR collecting tests/test_postgres.py ___________________
+ImportError while importing test module '.\tests\test_postgres.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+~\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_postgres.py:3: in <module>
+    from sqlalchemy import create_engine, inspect
+E   ModuleNotFoundError: No module named 'sqlalchemy'
+=========================== short test summary info ===========================
+ERROR tests/test_http.py
+ERROR tests/test_postgres.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+no tests collected, 2 errors in 0.19s

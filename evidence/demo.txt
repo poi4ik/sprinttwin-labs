@@ -1,0 +1,21 @@
+BEFORE
+# TYPE sprinttwin_http_requests_total counter
+# TYPE sprinttwin_http_seconds_total counter
+# TYPE sprinttwin_events_total counter
+
+Rejected direct In Progress -> Done: 409
+History: ['In Progress', 'Review', 'Done']
+Backlog: True
+Plan / actual: 8 5
+Forecast without history: {"quality": "insufficient", "train_n": 0, "date": null}
+Synthetic validation fixture: {"model": "ols-v1", "coefficients": [2.0000000000000075, 0.9999999999999984, 0.9999999999999996, 0.9999999999999993], "features": [8, 2, 3], "train_n": 12, "test_n": 3, "r2": 1.0, "mae": 4.144832625267251e-15, "quality": "reliable", "days": 15, "date": "2026-06-16", "late": false}
+AFTER
+# TYPE sprinttwin_http_requests_total counter
+# TYPE sprinttwin_http_seconds_total counter
+# TYPE sprinttwin_events_total counter
+sprinttwin_events_total{operation="closures",outcome="closed"} 1
+sprinttwin_events_total{operation="forecasts",outcome="insufficient"} 1
+sprinttwin_events_total{operation="transitions",outcome="Done"} 1
+sprinttwin_events_total{operation="transitions",outcome="In Progress"} 1
+sprinttwin_events_total{operation="transitions",outcome="Review"} 1
+

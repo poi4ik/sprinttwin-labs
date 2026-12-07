@@ -1,0 +1,8 @@
+16ea935 T1: task state transitions, versioned history and relational schema
+4e37318 T2: open, plan and close sprints atomically
+5b621c9 T3: chronological regression, quality gates and immutable snapshots
+7c75f8b Expose 13 domain operations with validation, role checks and SQLAlchemy transactions
+f14e616 Configure PostgreSQL, container health, monitoring and gated CI release
+18c43a9 Verify domain boundaries, atomic updates, HTTP contract and PostgreSQL integration
+cb9fcdc Share post-commit telemetry between the API and the offline verification scenario
+2dc22fc Document setup, local pipeline, acceptance scenario and lab version tags
