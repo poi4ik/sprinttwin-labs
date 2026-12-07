@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!sprinttwin/
+!sprinttwin/**
+**/__pycache__/
+
