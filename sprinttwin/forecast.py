@@ -35,7 +35,10 @@ def estimate(rows, current):
     r2 = 1 - float((errors ** 2).sum())/variance if variance > 0 else None
     mae = float(np.abs(errors).mean())
     days = max(1, ceil(round(float(np.dot(features(current), coefficients)), 10)))
-    end = date.fromisoformat(current["start_day"]) + timedelta(days=days)
+    start = date.fromisoformat(current["start_day"])
+    if days > (date.max - start).days:
+        return dict(quality="insufficient", train_n=split, date=None, reason="date_out_of_range")
+    end = start + timedelta(days=days)
     return dict(model="ols-v1", coefficients=coefficients.tolist(), features=features(current)[1:],
                 train_n=split, test_n=len(rows)-split, r2=r2, mae=mae,
                 quality=quality(split, r2, mae), days=days, date=end.isoformat(),

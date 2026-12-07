@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File ".\edge_probe.py", line 4, in <module>
+    print(estimate(history_rows(),row))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\sprinttwin\forecast.py", line 38, in estimate
+    end = date.fromisoformat(current["start_day"]) + timedelta(days=days)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+OverflowError: date value out of range

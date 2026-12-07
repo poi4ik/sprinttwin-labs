@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: .
+collecting ... collected 15 items
+
+tests/test_unit.py::Unit::test_T1_missing_resource PASSED                [  6%]
+tests/test_unit.py::Unit::test_T1_skip_review PASSED                     [ 13%]
+tests/test_unit.py::Unit::test_T1_stale_version PASSED                   [ 20%]
+tests/test_unit.py::Unit::test_T2_closed_sprint_rejected PASSED          [ 26%]
+tests/test_unit.py::Unit::test_T2_equal_dates PASSED                     [ 33%]
+tests/test_unit.py::Unit::test_T3_empty_and_singular_history PASSED      [ 40%]
+tests/test_unit.py::Unit::test_T3_holdout_isolation PASSED               [ 46%]
+tests/test_unit.py::Unit::test_T3_known_model PASSED                     [ 53%]
+tests/test_unit.py::Unit::test_T3_quality_boundary PASSED                [ 60%]
+tests/test_unit.py::Unit::test_T3_weak_quality 
+tests/test_unit.py::Unit::test_T3_weak_quality PASSED                    [ 66%]
+tests/test_sqlite.py::Storage::test_T1_T2_full_cycle PASSED              [ 73%]
+tests/test_sqlite.py::Storage::test_T1_rollback_after_history_failure PASSED [ 80%]
+tests/test_sqlite.py::Storage::test_T2_second_active_and_cross_project PASSED [ 86%]
+tests/test_sqlite.py::Storage::test_T3_snapshot_and_time_filter PASSED   [ 93%]
+tests/test_telemetry.py::Telemetry::test_prometheus_text PASSED          [100%]
+
+==================== 15 passed, 5 subtests passed in 0.21s ====================

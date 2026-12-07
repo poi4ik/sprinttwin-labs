@@ -1,0 +1,48 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: .
+collecting ... collected 16 items
+
+tests/test_unit.py::Unit::test_T1_missing_resource PASSED                [  6%]
+tests/test_unit.py::Unit::test_T1_skip_review PASSED                     [ 12%]
+tests/test_unit.py::Unit::test_T1_stale_version PASSED                   [ 18%]
+tests/test_unit.py::Unit::test_T2_closed_sprint_rejected PASSED          [ 25%]
+tests/test_unit.py::Unit::test_T2_equal_dates PASSED                     [ 31%]
+tests/test_unit.py::Unit::test_T3_calendar_limit PASSED                  [ 37%]
+tests/test_unit.py::Unit::test_T3_empty_and_singular_history PASSED      [ 43%]
+tests/test_unit.py::Unit::test_T3_holdout_isolation PASSED               [ 50%]
+tests/test_unit.py::Unit::test_T3_known_model PASSED                     [ 56%]
+tests/test_unit.py::Unit::test_T3_quality_boundary PASSED                [ 62%]
+tests/test_unit.py::Unit::test_T3_weak_quality 
+tests/test_unit.py::Unit::test_T3_weak_quality PASSED                    [ 68%]
+tests/test_sqlite.py::Storage::test_T1_T2_full_cycle PASSED              [ 75%]
+tests/test_sqlite.py::Storage::test_T1_rollback_after_history_failure PASSED [ 81%]
+tests/test_sqlite.py::Storage::test_T2_second_active_and_cross_project PASSED [ 87%]
+tests/test_sqlite.py::Storage::test_T3_snapshot_and_time_filter PASSED   [ 93%]
+tests/test_telemetry.py::Telemetry::test_prometheus_text PASSED          [100%]
+
+==================== 16 passed, 5 subtests passed in 0.24s ====================
+WARNING: Error loading config file: open ~\.docker\config.json: Access is denied.
+WARNING: Error loading config file: open ~\.docker\config.json: Access is denied.
+BEFORE
+# TYPE sprinttwin_http_requests_total counter
+# TYPE sprinttwin_http_seconds_total counter
+# TYPE sprinttwin_events_total counter
+
+Rejected direct In Progress -> Done: 409
+History: ['In Progress', 'Review', 'Done']
+Backlog: True
+Plan / actual: 8 5
+Forecast without history: {"quality": "insufficient", "train_n": 0, "date": null}
+Synthetic validation fixture: {"model": "ols-v1", "coefficients": [2.0000000000000075, 0.9999999999999984, 0.9999999999999996, 0.9999999999999993], "features": [8, 2, 3], "train_n": 12, "test_n": 3, "r2": 1.0, "mae": 4.144832625267251e-15, "quality": "reliable", "days": 15, "date": "2026-06-16", "late": false}
+AFTER
+# TYPE sprinttwin_http_requests_total counter
+# TYPE sprinttwin_http_seconds_total counter
+# TYPE sprinttwin_events_total counter
+sprinttwin_events_total{operation="closures",outcome="closed"} 1
+sprinttwin_events_total{operation="forecasts",outcome="insufficient"} 1
+sprinttwin_events_total{operation="transitions",outcome="Done"} 1
+sprinttwin_events_total{operation="transitions",outcome="In Progress"} 1
+sprinttwin_events_total{operation="transitions",outcome="Review"} 1
+

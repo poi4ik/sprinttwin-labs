@@ -2,8 +2,8 @@ __init__.py            0 /   1
 api.py                 0 / 122
 core.py               35 /  51
 db.py                  0 /  28
-forecast.py           34 /  45
+forecast.py           37 /  48
 operations.py          0 /  18
 planning.py           27 /  36
 telemetry.py          21 /  31
-ALL 117/332 = 35.2%; imports before tracing count as unobserved
+ALL 120/335 = 35.8%; imports before tracing count as unobserved

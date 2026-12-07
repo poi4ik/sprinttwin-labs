@@ -49,6 +49,12 @@ class Unit(unittest.TestCase):
         for rows in [[], history_rows(1)*15]:
             self.assertIsNone(forecast.estimate(rows,CURRENT)["date"])
 
+    def test_T3_calendar_limit(self):
+        row = dict(CURRENT,start_day="9999-12-30",end_day="9999-12-31")
+        result = forecast.estimate(history_rows(),row)
+        self.assertIsNone(result["date"])
+        self.assertEqual(result["reason"],"date_out_of_range")
+
     def test_T3_known_model(self):
         result = forecast.estimate(history_rows(),CURRENT)
         self.assertEqual((result["train_n"],result["test_n"],result["days"]),(12,3,15))
