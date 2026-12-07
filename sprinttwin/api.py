@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy.exc import SQLAlchemyError
 
-from . import core, db, forecast, planning
+from . import core, db, operations, planning
 from .telemetry import measures
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
@@ -121,10 +121,7 @@ def build(target):
 
     @app.patch("/projects/{p}/tasks/{t}/status")
     def move(p: str, t: str, data: Move, actor=allow("developer")):
-        with db.transaction(target,p) as q:
-            item = core.move_to(q,p,t,data.status,data.version,actor)
-        measures.event("transitions", item["status"])
-        return item
+        return operations.move(db.transaction(target,p),p,t,data.status,data.version,actor)
 
     @app.get("/projects/{p}/tasks/{t}/history")
     def history(p: str, t: str, actor=allow("owner","master","developer")):
@@ -153,17 +150,11 @@ def build(target):
 
     @app.post("/projects/{p}/sprints/{s}/close")
     def close(p: str, s: str, data: Close, actor=allow("master")):
-        with db.transaction(target,p) as q:
-            result = planning.close_sprint(q,p,s,data.closed)
-        measures.event("closures", "closed")
-        return result
+        return operations.close(db.transaction(target,p),p,s,data.closed)
 
     @app.post("/projects/{p}/sprints/{s}/forecast")
     def predict(p: str, s: str, actor=allow("owner","master")):
-        with db.transaction(target,p) as q:
-            result = forecast.capture(q,p,s)
-        measures.event("forecasts", result["quality"])
-        return result
+        return operations.predict(db.transaction(target,p),p,s)
 
     return app
 
